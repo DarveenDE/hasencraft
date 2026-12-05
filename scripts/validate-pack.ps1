@@ -146,7 +146,7 @@ else {
 }
 
 $critical = @{
-    "mods/distanthorizons.pw.toml" = 'filename = "DistantHorizons-3.3.3-1.21.1-fabric-neoforge.jar"'
+    "mods/distanthorizons.pw.toml" = 'filename = "DistantHorizons-3.4.0-1.21.1-fabric-neoforge.jar"'
     "mods/iris.pw.toml"             = 'filename = "iris-neoforge-1.8.14-beta.1+mc1.21.1.jar"'
     "mods/sodium.pw.toml"           = 'filename = "sodium-neoforge-0.8.13+mc1.21.1.jar"'
     "mods/jei.pw.toml"              = 'filename = "jei-1.21.1-neoforge-19.64.0.455.jar"'
@@ -155,10 +155,10 @@ $critical = @{
     "mods/create.pw.toml"           = 'filename = "create-1.21.1-6.0.10.jar"'
     "mods/fastsuite.pw.toml"        = 'filename = "FastSuite-1.21.1-6.0.7.jar"'
     "mods/placebo.pw.toml"          = 'filename = "Placebo-1.21.1-9.9.4.jar"'
-    "mods/structure-layout-optimizer.pw.toml" = 'filename = "structure_layout_optimizer-neoforge-1.0.12.jar"'
+    "mods/structure-layout-optimizer.pw.toml" = 'filename = "structure_layout_optimizer-neoforge-1.0.13.jar"'
     "mods/resourceful-config.pw.toml" = 'filename = "resourcefulconfig-neoforge-1.21-3.0.11.jar"'
     "mods/servercore.pw.toml"       = 'filename = "servercore-neoforge-1.5.19+1.21.1.jar"'
-    "mods/inventory-essentials.pw.toml" = 'filename = "inventoryessentials-neoforge-1.21.1-21.1.17.jar"'
+    "mods/inventory-essentials.pw.toml" = 'filename = "inventoryessentials-neoforge-1.21.1-21.1.20.jar"'
 }
 foreach ($entry in $critical.GetEnumerator()) {
     $candidate = Join-Path $repoRoot ($entry.Key.Replace('/', '\'))
@@ -204,7 +204,7 @@ else {
 $profileRequirements = @{
     "launcher/templates/eco/instance.cfg.in" = @("MinMemAlloc=3072", "MaxMemAlloc=6144")
     "launcher/templates/eco/minecraft/options.txt" = @("graphicsMode:0", "maxFps:60", "renderDistance:8", "simulationDistance:5", 'resourcePacks:["vanilla"]')
-    "launcher/templates/eco/minecraft/config/DistantHorizons.toml" = @("lodChunkRenderDistanceRadius = 64", 'renderingEngine = "AUTO"', 'chunkGeneratorMode = "PRE_EXISTING_ONLY"', '_version = 5', 'generatorPlan = "CHUNKS_ONLY"')
+    "launcher/templates/eco/minecraft/config/DistantHorizons.toml" = @("lodChunkRenderDistanceRadius = 64", 'renderingEngine = "AUTO"', 'chunkGeneratorMode = "PRE_EXISTING_ONLY"', '_version = 6', 'generatorPlan = "CHUNKS_ONLY"')
     "launcher/templates/eco/minecraft/config/iris.properties" = @("enableShaders=false")
 }
 foreach ($entry in $profileRequirements.GetEnumerator()) {
@@ -231,7 +231,7 @@ $distantHorizonsServerValues = @(
     "maxSyncOnLoadRequestDistance = 64",
     "synchronizeOnLoad = false",
     "maxGenerationRequestDistance = 64",
-    '_version = 5',
+    '_version = 6',
     'generatorPlan = "CHUNKS_ONLY"',
     "generationRequestRateLimit = 1",
     "syncOnLoadRateLimit = 2",
@@ -255,7 +255,7 @@ else {
 foreach ($profile in @("cozy", "fluffy")) {
     $candidate = Join-Path $repoRoot "launcher/templates/$profile/minecraft/config/DistantHorizons.toml"
     $content = Get-Content -Raw -Encoding utf8 -LiteralPath $candidate
-    foreach ($expected in @('_version = 5', 'generatorPlan = "CHUNKS_ONLY"', 'chunkGeneratorMode = "FEATURES"')) {
+    foreach ($expected in @('_version = 6', 'generatorPlan = "CHUNKS_ONLY"', 'chunkGeneratorMode = "FEATURES"')) {
         if ($content -notmatch [regex]::Escape($expected)) {
             Add-ValidationError "Distant Horizons $profile profile is missing '$expected'"
         }

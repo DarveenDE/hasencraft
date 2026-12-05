@@ -21,6 +21,8 @@
 11. Changelog und Git-Tag veröffentlichen.
 12. Der Tag-Workflow baut die drei schlanken Prism-Profile und veröffentlicht sie mit SHA-256-Prüfsummen als GitHub Release.
 
+Für einen separaten Prerelease wird zuerst der Versionsordner auf `main` veröffentlicht. Sobald der Snapshot über GitHub Pages erreichbar ist, löst der Tag den Build der drei Beta-Profile aus. Diese laden den Versionsordner direkt. Bei einem Stable-Tag verwenden die Profile weiterhin den Stable-Kanal.
+
 ## Öffentliche Verteilung
 
 `hosting/channels.json` legt fest, welcher unveränderliche Snapshot als `stable` beziehungsweise `beta` veröffentlicht wird. Der GitHub-Pages-Workflow prüft sämtliche SHA-256-Einträge, materialisiert die Kanäle ohne Symlinks und veröffentlicht sie unter:
@@ -39,7 +41,7 @@ Vor dem Restore muss außerdem der Stable-Kanal wieder auf das alte immutable Re
 ## Kritische Pins
 
 - NeoForge `21.1.265`
-- Distant Horizons `3.3.3`
+- Distant Horizons `3.4.0`
 - Iris `1.8.14-beta.1`
 - Sodium `0.8.13`
 - Create `6.0.10`

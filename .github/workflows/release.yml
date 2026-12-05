@@ -27,10 +27,22 @@ jobs:
       - name: Build Prism profiles
         shell: pwsh
         run: |
-          $url = "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/channels/stable/pack.toml"
-          ./scripts/build-prism.ps1 -PackUrl $url -Channel stable -Profile fluffy -Force
-          ./scripts/build-prism.ps1 -PackUrl $url -Channel stable -Profile cozy -Force
-          ./scripts/build-prism.ps1 -PackUrl $url -Channel stable -Profile eco -Force
+          $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          $channels = Get-Content -Raw hosting/channels.json | ConvertFrom-Json
+          $base = "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+          if ($version -eq $channels.stable) {
+            $channel = "stable"
+            $url = "$base/channels/stable/pack.toml"
+          } else {
+            $channel = "beta"
+            if (-not (Test-Path -LiteralPath "hosting/releases/$version/pack.toml")) {
+              throw "No pack snapshot for tag $env:GITHUB_REF_NAME"
+            }
+            $url = "$base/releases/$version/pack.toml"
+          }
+          foreach ($profile in @("fluffy", "cozy", "eco")) {
+            ./scripts/build-prism.ps1 -PackUrl $url -Channel $channel -Profile $profile -Force
+          }
       - name: Create checksums
         shell: pwsh
         run: |
@@ -45,7 +57,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $assets = Get-ChildItem -LiteralPath dist -File | ForEach-Object FullName
-          $arguments = @("release", "create", $env:GITHUB_REF_NAME, "--verify-tag", "--generate-notes", "--title", "Hasencraft $($env:GITHUB_REF_NAME.TrimStart('v'))")
+          $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          $arguments = @("release", "create", $env:GITHUB_REF_NAME, "--verify-tag", "--title", "Hasencraft $version")
+          $versionPattern = [regex]::Escape($version)
+          $changelog = Get-Content -Raw -Encoding utf8 CHANGELOG.md
+          if ($changelog -match "(?ms)^## $versionPattern(?:[^\S\r\n][^\r\n]*)?\r?\n(.*?)(?=^## |\z)") {
+            $notesPath = Join-Path $env:RUNNER_TEMP "hasencraft-release-notes.md"
+            Set-Content -LiteralPath $notesPath -Value $Matches[1].Trim() -Encoding utf8NoBOM
+            $arguments += @("--notes-file", $notesPath)
+          } else {
+            $arguments += "--generate-notes"
+          }
           if ($env:GITHUB_REF_NAME -match '-(alpha|beta|rc)') {
             $arguments += "--prerelease"
           }

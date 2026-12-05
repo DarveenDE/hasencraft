@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-alpha.9 — 2026-12-05
+
+- Aktualisiert 38 Mods für Minecraft 1.21.1, darunter Applied Energistics 2 auf 19.2.20, Cooking for Blockheads auf 21.1.26, Create: Connected auf 1.3.4 sowie FTB Chunks, Library, Quests und Teams.
+- Aktualisiert Distant Horizons auf 3.4.0 und Complementary Reimagined auf r5.10.1. Neue Prism-Profile bringen das passende Distant-Horizons-Konfigurationsformat 6 mit.
+- Wer eine bestehende Distant-Horizons-Konfiguration übernimmt, sollte bei geschlossenem Minecraft die Datei `config/DistantHorizons.toml` sichern und ganz oben `_version = 5` auf `_version = 6` setzen. Distant Horizons 3.4.0 setzt Konfigurationen im alten Format beim Start zurück. Bei einer übernommenen Iris-Konfiguration lässt sich der neue Shader über das Shader-Menü auswählen.
+- Die drei Prism-Archive dieses Prereleases laden den festen Alpha-9-Snapshot.
+
 Alle relevanten Änderungen an Mods, Konfiguration, Quests und Serveranforderungen werden hier dokumentiert.
 
 ## 0.1.0-alpha.8.1 — 2026-11-04

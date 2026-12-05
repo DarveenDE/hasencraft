@@ -1,0 +1,13 @@
+name = "Hasencraft"
+author = "Hasencraft Team"
+version = "0.1.0-alpha.9"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "939f0d26150b31646f3c301bfa03355c119fa570eed649bc1e30b3a99f9b692f"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.265"

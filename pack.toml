@@ -1,12 +1,12 @@
 name = "Hasencraft"
 author = "Hasencraft Team"
-version = "0.1.0-alpha.8.1"
+version = "0.1.0-alpha.9"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "58997cc3016edee20d39af5d3437bb3a06d0bfa09e35706bd16900e170e28c94"
+hash = "939f0d26150b31646f3c301bfa03355c119fa570eed649bc1e30b3a99f9b692f"
 
 [versions]
 minecraft = "1.21.1"
